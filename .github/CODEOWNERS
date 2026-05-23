@@ -1,0 +1,37 @@
+# Default: every file requires review from the platform team
+* @platform-team
+
+# Documentation — tech writers own all markdown
+*.md @tech-writers @platform-team
+/docs/ @tech-writers
+
+# Infrastructure — infra team + lead must review all IaC
+*.tf @infrastructure-team @devops-lead
+*.tfvars @infrastructure-team @devops-lead
+/terraform/ @infrastructure-team
+
+# Kubernetes manifests
+*.yaml @kubernetes-team @platform-team
+/k8s/ @kubernetes-team
+
+# CI/CD pipelines — DevOps team owns all automation
+/.github/workflows/ @devops-team
+/Jenkinsfile @devops-team
+
+# Docker — container team reviews all image definitions
+Dockerfile* @container-team @devops-team
+docker-compose*.yml @container-team
+
+# Security-sensitive files — security team must approve
+*.key @security-team
+*.pem @security-team
+*.crt @security-team
+
+# Frontend — frontend team owns React/TypeScript files
+/frontend/ @frontend-team
+*.jsx @frontend-team
+*.tsx @frontend-team
+
+# Backend API — backend + API teams
+/backend/ @backend-team
+/api/ @backend-team @api-team
